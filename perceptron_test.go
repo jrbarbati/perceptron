@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestInputs(t *testing.T) {
+func TestAddBias(t *testing.T) {
 	scenarios := []struct {
 		name     string
 		x        []float64
@@ -25,7 +25,7 @@ func TestInputs(t *testing.T) {
 
 	for _, scenario := range scenarios {
 		t.Run(scenario.name, func(t *testing.T) {
-			output := inputs(scenario.x)
+			output := addBias(scenario.x)
 
 			if len(scenario.expected) != len(output) {
 				t.Errorf("Expected %v, got %v", scenario.expected, output)
@@ -104,7 +104,7 @@ func BenchmarkInputs(b *testing.B) {
 	b.ReportAllocs()
 
 	for i := 0; i < b.N; i++ {
-		inputs(x)
+		addBias(x)
 	}
 }
 
