@@ -75,3 +75,33 @@ Training breast cancer
 After 108 training iterations - Weights: [-15, -0.1543703007518829, 3.701048951048951, 0.8418899741213953, 2.1580454626812307, -5.032197244379993, -0.8426268928316193, 9.340713302091233, 0.8131900428651535, 0.15384615384614697, -0.5944917151813646, 2.096210188072967, -1.1039981511439763, 5.004788507581811, 7.023830021694983, 4.328263804989001, -2.8430737400863064, -0.19867505971468521, -5.811477418125402, -3.8965216412450188, -4.75276109281148, 5.707834189009306, 3.4196523589925523, 8.159349909349938, 8.846763317599494, 3.0104373328732876, 3.1732044553819234, 3.333886598061843, 4.110417649406696, 1.5897890794401641, 4.202807293716393]
 Accuracy: 92.75053304904051%
 ```
+
+### Performance Improvements
+
+#### Bias To End of Vector Intead of Front
+
+Go benchmark using make() to generate new slice with length of original + 1 to allow for bias as required to put the bias at the front of slice
+```
+goos: darwin
+goarch: arm64
+pkg: github.com/jrbarbati/perceptron
+cpu: Apple M5
+BenchmarkAddBias
+BenchmarkAddBias-10    	   18625	     61315 ns/op	  802824 B/op	       1 allocs/op
+PASS
+```
+
+Go benchmark using append() to put bias at the end of the slice and letting Go allocate a new slice, if necessary
+```
+goos: darwin
+goarch: arm64
+pkg: github.com/jrbarbati/perceptron
+cpu: Apple M5
+BenchmarkAddBias
+BenchmarkAddBias-10    	326882325	         5.800 ns/op	      48 B/op	       0 allocs/op
+PASS
+```
+
+Significant performance increase. Especially useful considering this addBias method gets called each iteration. Another, smaller, improvement could be to only add the bias once and just have it through all iterations of training as a pre-processing step.
+
+My brain got "stuck" in this idea of putting the bias at the beginning the slice (input vector of features to the perceptron) as the book I'm reading did that, but it occurred to me that the algorithm doesn't care where the bias is, as long as it's consistent throughout.

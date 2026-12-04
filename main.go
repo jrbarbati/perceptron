@@ -16,6 +16,8 @@ func main() {
 	}
 
 	_ = trainAndPredictLogicalNot()
+
+	// TODO: If we ever add real dataset to test against, we will need to normalize the data (Min-Max)
 }
 
 func trainAndPredictLogicalAnd() int {

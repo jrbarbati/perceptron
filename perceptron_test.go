@@ -91,7 +91,7 @@ func TestDotProduct(t *testing.T) {
 	}
 }
 
-func BenchmarkInputs(b *testing.B) {
+func BenchmarkAddBias(b *testing.B) {
 	length := 100000
 
 	x := make([]float64, length)

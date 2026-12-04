@@ -37,6 +37,8 @@ func New(numInputs int) *Perceptron {
 // Step 3:
 //
 //	Repeat Step 2 until weight vector is not updated, then terminate.
+//
+// Assumes trainingData has been preprocessed as desired by implementer (normalization, etc.)
 func (p *Perceptron) Train(trainingData [][]float64, expectedOutput []float64) error {
 	var iteration int
 	var updated bool
