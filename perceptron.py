@@ -18,10 +18,11 @@ class Perceptron:
             updated = False
 
             for training_input, expected_output in zip(data, expected):
-                if len(training_input) != self.num_inputs:
-                    raise InvalidInputError
+                if len(training_input) == self.num_inputs:
+                    training_input.append(1) # Adding bias to end of training input vector
 
-                training_input = [1] + training_input
+                if len(training_input) != self.num_inputs+1:
+                    raise InvalidInputError
 
                 dp = dot_product(self.weights, training_input)
 
@@ -36,11 +37,12 @@ class Perceptron:
                 break
 
 
-    def predict(self, data: List[List[float | int]]):
-        if len(data) != self.num_inputs:
-            raise InvalidInputError
+    def predict(self, data: List[float | int]):
+        if len(data) == self.num_inputs:
+            data.append(1)
 
-        data = [1] + data
+        if len(data) != self.num_inputs+1:
+            raise InvalidInputError
 
         return 1 if dot_product(self.weights, data) > 0 else -1
 

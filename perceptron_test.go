@@ -19,13 +19,13 @@ func TestAddBias(t *testing.T) {
 		{
 			name:     "one",
 			x:        []float64{3, 2, 0, 13},
-			expected: []float64{1, 3, 2, 0, 13},
+			expected: []float64{3, 2, 0, 13, 1},
 		},
 	}
 
 	for _, scenario := range scenarios {
 		t.Run(scenario.name, func(t *testing.T) {
-			output := addBias(scenario.x)
+			output := addBias(&scenario.x)
 
 			if len(scenario.expected) != len(output) {
 				t.Errorf("Expected %v, got %v", scenario.expected, output)
@@ -104,7 +104,7 @@ func BenchmarkInputs(b *testing.B) {
 	b.ReportAllocs()
 
 	for i := 0; i < b.N; i++ {
-		addBias(x)
+		addBias(&x)
 	}
 }
 

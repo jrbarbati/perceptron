@@ -52,7 +52,7 @@ func (p *Perceptron) Train(trainingData [][]float64, expectedOutput []float64) e
 
 			var output float64
 
-			in := addBias(trainingPoint)
+			in := addBias(&trainingPoint)
 
 			if dp := dotProduct(p.Weights, in); dp <= 0 {
 				output = -1
@@ -82,7 +82,7 @@ func (p *Perceptron) Predict(input []float64) (float64, error) {
 		return 0, errors.New("input length did not match expected input length")
 	}
 
-	if output := dotProduct(p.Weights, addBias(input)); output > 0 {
+	if output := dotProduct(p.Weights, addBias(&input)); output > 0 {
 		return 1.0, nil
 	}
 
@@ -96,16 +96,10 @@ func (p *Perceptron) updateWeights(output float64, inputs []float64) {
 	}
 }
 
-// addBias adds the bias as the first element in the vector
-func addBias(x []float64) []float64 {
-	i := make([]float64, len(x)+1)
-
-	i[0] = 1
-	for j := range x {
-		i[j+1] = x[j]
-	}
-
-	return i
+// addBias adds the bias as the last element in the slice (input vector)
+func addBias(x *[]float64) []float64 {
+	*x = append(*x, 1)
+	return *x
 }
 
 func dotProduct(w []float64, x []float64) (result float64) {
